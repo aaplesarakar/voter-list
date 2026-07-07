@@ -17949,11 +17949,12 @@
                     return;
                 }
 
+                const parentSpouseField = v["वडील/पतीचे नाव"] || v["वडील अथवा पतीचे नाव"] || "";
                 const filtered = allVoters.filter(v => 
                     (v["नाव"] && v["नाव"].toLowerCase().includes(query)) || 
                     (v["मतदार ओळख क्रमांक"] && v["मतदार ओळख क्रमांक"].toLowerCase().includes(query)) ||
                     (v["अनुक्रमांक"] && v["अनुक्रमांक"].toString() === query) ||
-                    (v["वडील/पतीचे नाव"] && v["वडील/पतीचे नाव"].toLowerCase().includes(query))
+                    ((v["वडील/पतीचे नाव"] || v["वडील अथवा पतीचे नाव"]) && (v["वडील/पतीचे नाव"] || v["वडील अथवा पतीचे नाव"]).toLowerCase().includes(query))
                 );
 
                 statusMsg.innerText = `सापडलेले निकाल: ${filtered.length}`;
@@ -17969,6 +17970,7 @@
                     const genderIcon = isFemale ? '<i class="fas fa-female"></i>' : '<i class="fas fa-male"></i>';
                     const relativeLabel = isFemale ? "पतीचे नाव" : "वडिलांचे नाव";
                     const partNo = v["यादी भाग क्रमांक"] ? v["यादी भाग क्रमांक"] : "";
+                    const parentSpouseName = v["वडील/पतीचे नाव"] || v["वडील अथवा पतीचे नाव"] || "अपुर्ण माहिती";
 
                     // --- पत्त्याचे लॉजिक (Address Logic) ---
                     let addressText = "";
@@ -18000,7 +18002,7 @@
                                     
                                     <div class="mb-2">
                                         <span class="info-label">${relativeLabel}</span>
-                                        <div class="info-value">${v["वडील/पतीचे नाव"]}</div>
+                                        <div class="info-value">${parentSpouseName}</div>
                                     </div>
                                     
                                     <div class="mb-3">
